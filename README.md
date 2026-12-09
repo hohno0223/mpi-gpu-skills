@@ -30,8 +30,8 @@ UCX versions, so treat them as "check this first" and confirm them on your own s
 ## Installing
 
 Each skill is one folder: a `SKILL.md` (name and description at the top) plus bundled scripts and
-reference notes. For each agent, use one way only (plugin or copied folders); with both, each
-skill is loaded twice.
+reference notes. For each agent, install one way only (plugin or copied folders): with both, the
+agent lists every skill twice (once as `mpi-gpu:<name>`).
 
 - **Claude Code, as a plugin:** this repository is also a Claude Code marketplace. In Claude Code,
   run the following to install both skills:
