@@ -23,7 +23,7 @@ GPU を使う MPI プログラムを、複数ノードのクラスターで動�
 
 ## 入れ方
 
-各スキルはフォルダー1つで、`SKILL.md`（先頭に名前と説明）と、同梱のスクリプトや参照資料からなる。Claude Code では、下の2つの方法のどちらか一方で入れる（両方で入れると、各スキルが二重に読み込まれる）。
+各スキルはフォルダー1つで、`SKILL.md`（先頭に名前と説明）と、同梱のスクリプトや参照資料からなる。エージェントごとに、プラグインとフォルダーのコピーのどちらか一方で入れる（両方で入れると、各スキルが二重に読み込まれる）。
 
 - **Claude Code（プラグインとして）：** このリポジトリは Claude Code の marketplace を兼ねている。Claude Code の中で次を実行すると、2本がまとめて入る。
 
@@ -42,6 +42,22 @@ GPU を使う MPI プログラムを、複数ノードのクラスターで動�
   ```
 
   エージェントは説明文を見て、関係する質問のときにスキルを読み込む。名前で頼んでもよい（例：「mpi-gpu-hpc のスキルで2ノードの遅さを調べて」）。
+- **Codex：** 同じリポジトリが Codex のプラグインの marketplace としても使える（Codex CLI 0.146 で確認）。ターミナルで次を実行する。
+
+  ```bash
+  codex plugin marketplace add hohno0223/mpi-gpu-skills
+  codex plugin add mpi-gpu@hohno0223-skills
+  ```
+
+  更新は `codex plugin marketplace upgrade` のあと、`codex plugin add` の行をもう一度実行する。スキルの名前は同じく `mpi-gpu:mpi-gpu-hpc`、`mpi-gpu:julia-mpi-gpu` になる。フォルダーをコピーする場合は `~/.agents/skills/` に置く。
+- **Antigravity：** Antigravity の CLI は、手元に clone したこのリポジトリを Claude Code のプラグインとして取り込める（`agy` 1.1.15 で確認）。
+
+  ```bash
+  git clone https://github.com/hohno0223/mpi-gpu-skills.git
+  agy plugin install mpi-gpu-skills
+  ```
+
+  更新は、clone したフォルダーで `git pull` を実行し、install の行をもう一度実行する。フォルダーをコピーする場合は `~/.agents/skills/` に置く。
 - **同じ形式のスキル（[Agent Skills](https://agentskills.io)）を読めるほかのエージェント：** `skills/` の下の各フォルダーを、そのエージェントのスキル用フォルダーに置く。claude.ai や Claude Desktop では、スキルのフォルダーを ZIP にしてアップロードできる。
 - **エージェントを使わない場合：** `SKILL.md` はそのまま読める Markdown で、スクリプトは単独で実行できる。
 

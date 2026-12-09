@@ -30,8 +30,8 @@ UCX versions, so treat them as "check this first" and confirm them on your own s
 ## Installing
 
 Each skill is one folder: a `SKILL.md` (name and description at the top) plus bundled scripts and
-reference notes. Use one of the two ways below for Claude Code; with both, each skill is loaded
-twice.
+reference notes. For each agent, use one way only (plugin or copied folders); with both, each
+skill is loaded twice.
 
 - **Claude Code, as a plugin:** this repository is also a Claude Code marketplace. In Claude Code,
   run the following to install both skills:
@@ -56,6 +56,28 @@ twice.
 
   The agent reads a skill when a question matches its description. You can also ask for one by
   name, e.g. "use the mpi-gpu-hpc skill to find out why 2 nodes are slow".
+- **Codex:** the same repository works as a Codex plugin marketplace (checked with Codex CLI
+  0.146). In a terminal, run:
+
+  ```bash
+  codex plugin marketplace add hohno0223/mpi-gpu-skills
+  codex plugin add mpi-gpu@hohno0223-skills
+  ```
+
+  To update, run `codex plugin marketplace upgrade` and then the `codex plugin add` line again.
+  The skills are again named
+  `mpi-gpu:mpi-gpu-hpc` and `mpi-gpu:julia-mpi-gpu`. To copy folders instead, put them in
+  `~/.agents/skills/`.
+- **Antigravity:** the Antigravity CLI imports this repository as a Claude Code plugin from a local
+  clone (checked with `agy` 1.1.15):
+
+  ```bash
+  git clone https://github.com/hohno0223/mpi-gpu-skills.git
+  agy plugin install mpi-gpu-skills
+  ```
+
+  To update, run `git pull` in the clone and the install line again. To copy folders instead, put
+  them in `~/.agents/skills/`.
 - **Other agents that read the same skill format ([Agent Skills](https://agentskills.io)):** put
   each folder under `skills/` in that agent's skills directory. On claude.ai and Claude Desktop,
   upload a skill folder as a ZIP.
