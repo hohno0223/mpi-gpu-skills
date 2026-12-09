@@ -1,0 +1,12 @@
+{
+  "name": "hohno0223-skills",
+  "description": "Agent skills for running, measuring and tuning GPU programs on HPC clusters.",
+  "owner": { "name": "Hiroshi Ohno" },
+  "plugins": [
+    {
+      "name": "mpi-gpu",
+      "source": "./",
+      "description": "Skills for MPI + GPU on multi-node clusters (mpi-gpu-hpc) and for Julia with MPI.jl and GPUs (julia-mpi-gpu)."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "name": "mpi-gpu",
+  "version": "1.0.0",
+  "description": "Field-tested skills for MPI programs that use GPUs on multi-node clusters: rank placement, GPU-buffer transfer paths, UCX and collectives, scaling measurements (any language), and Julia with MPI.jl, CUDA.jl, AMDGPU.jl and JACC.jl.",
+  "author": { "name": "Hiroshi Ohno" },
+  "homepage": "https://github.com/hohno0223/mpi-gpu-skills",
+  "repository": "https://github.com/hohno0223/mpi-gpu-skills",
+  "license": "MIT",
+  "keywords": ["mpi", "gpu", "hpc", "ucx", "julia", "cuda", "rocm"]
+}
